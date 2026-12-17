@@ -10,10 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AppTasksRouteImport } from './routes/app/tasks'
-import { Route as AppTagsEditRouteImport } from './routes/app/tagsEdit'
-import { Route as AppSettingsRouteImport } from './routes/app/settings'
 import { Route as AppPostauthRouteImport } from './routes/app/postauth'
+import { Route as AppSettingsRouteImport } from './routes/app/settings'
+import { Route as AppTagsEditRouteImport } from './routes/app/tagsEdit'
+import { Route as AppTasksRouteImport } from './routes/app/tasks'
 import { Route as AppWorklistIndexRouteImport } from './routes/app/worklist/index'
 import { Route as AppWorklistSubtasksWorkItemIdRouteImport } from './routes/app/worklist/subtasks/$workItemId'
 
@@ -22,14 +22,9 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppTasksRoute = AppTasksRouteImport.update({
-  id: '/app/tasks',
-  path: '/app/tasks',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AppTagsEditRoute = AppTagsEditRouteImport.update({
-  id: '/app/tagsEdit',
-  path: '/app/tagsEdit',
+const AppPostauthRoute = AppPostauthRouteImport.update({
+  id: '/app/postauth',
+  path: '/app/postauth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppSettingsRoute = AppSettingsRouteImport.update({
@@ -37,9 +32,14 @@ const AppSettingsRoute = AppSettingsRouteImport.update({
   path: '/app/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppPostauthRoute = AppPostauthRouteImport.update({
-  id: '/app/postauth',
-  path: '/app/postauth',
+const AppTagsEditRoute = AppTagsEditRouteImport.update({
+  id: '/app/tagsEdit',
+  path: '/app/tagsEdit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppTasksRoute = AppTasksRouteImport.update({
+  id: '/app/tasks',
+  path: '/app/tasks',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppWorklistIndexRoute = AppWorklistIndexRouteImport.update({
@@ -131,18 +131,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/app/tasks': {
-      id: '/app/tasks'
-      path: '/app/tasks'
-      fullPath: '/app/tasks'
-      preLoaderRoute: typeof AppTasksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/app/tagsEdit': {
-      id: '/app/tagsEdit'
-      path: '/app/tagsEdit'
-      fullPath: '/app/tagsEdit'
-      preLoaderRoute: typeof AppTagsEditRouteImport
+    '/app/postauth': {
+      id: '/app/postauth'
+      path: '/app/postauth'
+      fullPath: '/app/postauth'
+      preLoaderRoute: typeof AppPostauthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/app/settings': {
@@ -152,11 +145,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/app/postauth': {
-      id: '/app/postauth'
-      path: '/app/postauth'
-      fullPath: '/app/postauth'
-      preLoaderRoute: typeof AppPostauthRouteImport
+    '/app/tagsEdit': {
+      id: '/app/tagsEdit'
+      path: '/app/tagsEdit'
+      fullPath: '/app/tagsEdit'
+      preLoaderRoute: typeof AppTagsEditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/tasks': {
+      id: '/app/tasks'
+      path: '/app/tasks'
+      fullPath: '/app/tasks'
+      preLoaderRoute: typeof AppTasksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/app/worklist/': {
