@@ -9,7 +9,7 @@ import GroupMarker from "@/components/lists/GroupMarker.tsx";
 import {useAtomValue} from "jotai";
 import {filterContentAtom} from "@/global/atoms.ts";
 import {useInView} from 'react-intersection-observer'
-import {useEffect, useRef} from "react";
+import {useEffect, useLayoutEffect, useRef} from "react";
 
 const TasksList = () => {
     const isDesktop = useBreakpointValue(
@@ -44,6 +44,15 @@ const TasksList = () => {
         threshold: 0,
     });
 
+    useLayoutEffect(() => {
+        if (!uncompletedItems || !completedPaginatedItems) return;
+        const node = somedayRef.current;
+        if (!node || !node.offsetTop) return;
+        scrollContainerRef.current?.scrollTo({
+            top: node.offsetTop - 300,
+        });
+    });
+
     useEffect(() => {
         if (inView && hasNextPage && !isFetchingNextPage) {
             const timer = setTimeout(() => {
@@ -52,14 +61,6 @@ const TasksList = () => {
             return () => clearTimeout(timer);
         }
     }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage]);
-
-    useEffect(() => {
-        if (!somedayRef.current || !somedayRef.current.offsetTop) return;
-        scrollContainerRef.current?.scrollTo({
-            top: somedayRef.current.offsetTop - 300
-        });
-        // eslint-disable-next-line
-    }, [somedayRef.current]);
 
     if (!uncompletedItems || !completedPaginatedItems) return <></>;
 
@@ -133,6 +134,7 @@ const TasksList = () => {
     };
 
     const renderSomeday = (someday: TaskType[]) => {
+        console.log("rendering");
         if (someday.length === 0) return <Box ref={somedayRef}/>;
         return (
             <Box position="relative" mt="2.4rem" ref={somedayRef}>
